@@ -20,6 +20,7 @@ public class CoinSpawner : MonoBehaviour
 
     void SpawnCoin()
     {
+        if (coinPrefab == null || (Stage2Game.Instance != null && Stage2Game.Instance.IsGameOver)) return;
         float randomX = Random.Range(minX, maxX);
         float randomZ = Random.Range(minZ, maxZ);
 

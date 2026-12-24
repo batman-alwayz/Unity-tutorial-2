@@ -7,7 +7,7 @@ public class TriggerZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Player entered the trigger zone!");
+            Stage2Game.Instance?.EndRun();
         }
     }
 }

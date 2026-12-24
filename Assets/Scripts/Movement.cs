@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
@@ -24,17 +25,27 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
-        horizontal = Input.GetAxisRaw("Horizontal");
-        vertical = Input.GetAxisRaw("Vertical");
+        var keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            horizontal = vertical = 0f;
+            return;
+        }
+
+        horizontal = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
+                   - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
+        vertical = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
+                 - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
     }
 
     void FixedUpdate()
     {
+        if (Stage2Game.Instance != null && Stage2Game.Instance.IsGameOver) return;
         Vector3 movement = new Vector3(horizontal, 0f, vertical).normalized;
         Vector3 nextPosition = rb.position + speed * Time.fixedDeltaTime * movement;
         nextPosition.x = Mathf.Clamp(nextPosition.x, minX, maxX);
         nextPosition.z = Mathf.Clamp(nextPosition.z, minZ, maxZ);
 
-      rb.MovePosition(nextPosition);
+        rb.MovePosition(nextPosition);
     }
 }

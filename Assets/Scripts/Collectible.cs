@@ -7,8 +7,8 @@ public class Collectible : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Coin collected!");
-            Destroy(gameObject);
+            if (Stage2Game.Instance != null && Stage2Game.Instance.TryCollect())
+                Destroy(gameObject);
         }
     }
 }
